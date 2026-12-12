@@ -2,8 +2,13 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="32388f67-2501-4352-8cdf-9940e29edb4f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/grupofp/vista/Estilos.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/grupofp/vista/ShellFX.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/grupofp/vista/estilos.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/3P1G.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/3P1G.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/grupofp/dao/JPADAOFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/grupofp/dao/JPADAOFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/grupofp/vista/AppFX.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/grupofp/vista/AppFX.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/grupofp/vista/HotelesFXView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/grupofp/vista/HotelesFXView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,36 +46,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.ConexionDB.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Application.PruebaClienteJPA.executor&quot;: &quot;Run&quot;,
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;true&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;P2/orm-cliente&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;advanced.settings&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.ConexionDB.executor": "Run",
+    "Application.Launcher.executor": "Run",
+    "Application.Main.executor": "Run",
+    "Application.PruebaClienteJPA.executor": "Run",
+    "Application.PruebaShellFX.executor": "Run",
+    "Application.PruebaShellLauncher.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "true",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "p5-diseño-ui",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Libraries",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "advanced.settings"
   }
-}</component>
-  <component name="RunManager" selected="Application.Main">
-    <configuration name="ConexionDB" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="grupofp.dao.ConexionDB" />
+}]]></component>
+  <component name="RunManager" selected="Application.Launcher">
+    <configuration name="Launcher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="grupofp.vista.Launcher" />
       <module name="3P1G" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="grupofp.dao.*" />
+          <option name="PATTERN" value="grupofp.vista.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -104,11 +113,39 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="PruebaShellFX" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="grupofp.vista.PruebaShellFX" />
+      <module name="3P1G" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="grupofp.vista.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PruebaShellLauncher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="grupofp.vista.PruebaShellLauncher" />
+      <module name="3P1G" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="grupofp.vista.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.Launcher" />
         <item itemvalue="Application.Main" />
+        <item itemvalue="Application.PruebaShellLauncher" />
+        <item itemvalue="Application.PruebaShellFX" />
         <item itemvalue="Application.PruebaClienteJPA" />
-        <item itemvalue="Application.ConexionDB" />
       </list>
     </recent_temporary>
   </component>

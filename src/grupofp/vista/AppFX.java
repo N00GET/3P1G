@@ -8,9 +8,9 @@ import grupofp.dao.ClienteDAO;
 import grupofp.dao.DAOFactory;
 import grupofp.dao.HabitacionDAO;
 import grupofp.dao.HotelDAO;
+import grupofp.dao.JPAUtil;
 import grupofp.dao.ReservaDAO;
 import grupofp.modelo.Hotel;
-import grupofp.dao.JPAUtil;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -20,6 +20,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -73,7 +74,9 @@ public class AppFX extends Application {
             root.setCenter(crearPanelBienvenida());
             root.setBottom(crearBarraEstado());
 
-            Scene scene = new Scene(root, 1050, 680);
+            Scene scene = new Scene(root, 1120, 720);
+            Estilos.aplicar(scene);
+
             primaryStage.setTitle("Gestión Cadena Hotelera - JavaFX");
             primaryStage.setScene(scene);
             primaryStage.show();
@@ -83,14 +86,19 @@ public class AppFX extends Application {
         }
     }
 
-    private HBox crearBarraSuperior() throws Exception {
+    private HBox crearBarraSuperior() {
         Label lblLogo = new Label("CADENA HOTELERA");
-        lblLogo.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+        lblLogo.getStyleClass().add("titulo-app");
 
         btnHoteles = new Button("Hoteles");
         btnClientes = new Button("Clientes");
         btnHabitaciones = new Button("Habitaciones");
         btnReservas = new Button("Reservas");
+
+        btnHoteles.getStyleClass().add("boton-nav");
+        btnClientes.getStyleClass().add("boton-nav");
+        btnHabitaciones.getStyleClass().add("boton-nav");
+        btnReservas.getStyleClass().add("boton-nav");
 
         btnHoteles.setOnAction(e -> abrirHoteles());
         btnClientes.setOnAction(e -> abrirClientes());
@@ -101,7 +109,10 @@ public class AppFX extends Application {
         HBox.setHgrow(espaciador, Priority.ALWAYS);
 
         Label lblSelector = new Label("Hotel activo:");
+        lblSelector.getStyleClass().add("etiqueta-cabecera");
+
         comboHoteles = new ComboBox<>();
+        comboHoteles.setPrefWidth(230);
         comboHoteles.setConverter(new StringConverter<>() {
             @Override
             public String toString(Hotel h) {
@@ -119,8 +130,7 @@ public class AppFX extends Application {
 
         HBox barra = new HBox(10, lblLogo, btnHoteles, btnClientes, btnHabitaciones, btnReservas, espaciador, lblSelector, comboHoteles);
         barra.setAlignment(Pos.CENTER_LEFT);
-        barra.setPadding(new Insets(12));
-        barra.setStyle("-fx-background-color: #e9ecef; -fx-border-color: #ced4da; -fx-border-width: 0 0 1 0;");
+        barra.getStyleClass().add("cabecera");
         return barra;
     }
 
@@ -159,7 +169,9 @@ public class AppFX extends Application {
         this.reservasCtrl = new ReservasController(reservaDAO, clienteDAO, habitacionDAO, hotel.getIdHotel());
         this.lblEstado.setText("Hotel activo: " + hotel.getNombre() + " [ID: " + hotel.getIdHotel() + "]");
 
-        if ("HABITACIONES".equals(seccionActual)) {
+        if ("INICIO".equals(seccionActual)) {
+            root.setCenter(crearPanelBienvenida());
+        } else if ("HABITACIONES".equals(seccionActual)) {
             abrirHabitaciones();
         } else if ("RESERVAS".equals(seccionActual)) {
             abrirReservas();
@@ -197,13 +209,13 @@ public class AppFX extends Application {
     }
 
     private void marcarBotonActivo(Button activo) {
-        String normal = "";
-        String resaltado = "-fx-background-color: #0d6efd; -fx-text-fill: white; -fx-font-weight: bold;";
-        btnHoteles.setStyle(normal);
-        btnClientes.setStyle(normal);
-        btnHabitaciones.setStyle(normal);
-        btnReservas.setStyle(normal);
-        activo.setStyle(resaltado);
+        btnHoteles.getStyleClass().remove("boton-activo");
+        btnClientes.getStyleClass().remove("boton-activo");
+        btnHabitaciones.getStyleClass().remove("boton-activo");
+        btnReservas.getStyleClass().remove("boton-activo");
+        if (activo != null && !activo.getStyleClass().contains("boton-activo")) {
+            activo.getStyleClass().add("boton-activo");
+        }
     }
 
     private boolean validarHotelSeleccionado() {
@@ -215,18 +227,69 @@ public class AppFX extends Application {
     }
 
     private VBox crearPanelBienvenida() {
-        Label titulo = new Label("Panel Principal - Arquitectura MVC con JavaFX");
-        titulo.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
-        Label subtitulo = new Label("Controladores conectados a JPA / Hibernate. Selecciona una sección en la barra superior.");
-        VBox centro = new VBox(10, titulo, subtitulo);
-        centro.setAlignment(Pos.CENTER);
+        VBox cabeceraSeccion = new VBox(4);
+
+        Label titulo = new Label("Panel Principal");
+        titulo.getStyleClass().add("titulo-seccion");
+
+        Label subtitulo = new Label("Gestión de cadena hotelera conectada a JPA / Hibernate.");
+        subtitulo.getStyleClass().add("subtitulo-seccion");
+
+        cabeceraSeccion.getChildren().addAll(titulo, subtitulo);
+
+        Region separador = new Region();
+        HBox.setHgrow(separador, Priority.ALWAYS);
+
+        Label badgeHotel = new Label(hotelActivo != null
+                ? "Hotel activo: " + hotelActivo.getNombre() + " · " + hotelActivo.getCiudad()
+                : "Sin hotel activo");
+        badgeHotel.getStyleClass().add("badge-hotel");
+
+        HBox filaSuperior = new HBox(12, cabeceraSeccion, separador, badgeHotel);
+        filaSuperior.setAlignment(Pos.CENTER_LEFT);
+
+        FlowPane tarjetas = new FlowPane(18, 18);
+        tarjetas.getChildren().addAll(
+                crearTarjeta("HOTELES REGISTRADOS", contarHoteles(), "Total en la cadena"),
+                crearTarjeta("CLIENTES", "—", "Directorio de huéspedes"),
+                crearTarjeta("HABITACIONES", "—", "Hotel seleccionado"),
+                crearTarjeta("RESERVAS", "—", "Hotel seleccionado")
+        );
+
+        VBox centro = new VBox(22, filaSuperior, tarjetas);
+        centro.setPadding(new Insets(26));
         return centro;
+    }
+
+    private VBox crearTarjeta(String titulo, String valor, String subtexto) {
+        VBox card = new VBox(6);
+        card.setPrefWidth(220);
+        card.getStyleClass().add("tarjeta-kpi");
+
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.getStyleClass().add("kpi-titulo");
+
+        Label lblValor = new Label(valor);
+        lblValor.getStyleClass().add("kpi-valor");
+
+        Label lblSub = new Label(subtexto);
+        lblSub.getStyleClass().add("kpi-sub");
+
+        card.getChildren().addAll(lblTitulo, lblValor, lblSub);
+        return card;
+    }
+
+    private String contarHoteles() {
+        try {
+            return String.valueOf(hotelCtrl.obtenerTodosLosHoteles().size());
+        } catch (Exception e) {
+            return "—";
+        }
     }
 
     private HBox crearBarraEstado() {
         HBox pie = new HBox(lblEstado);
-        pie.setPadding(new Insets(8, 12, 8, 12));
-        pie.setStyle("-fx-background-color: #f8f9fa; -fx-border-color: #dee2e6; -fx-border-width: 1 0 0 0;");
+        pie.getStyleClass().add("pie");
         return pie;
     }
 
