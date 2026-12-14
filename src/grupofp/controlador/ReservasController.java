@@ -39,6 +39,14 @@ public class ReservasController {
         }
     }
 
+    public List<Cliente> obtenerTodosLosClientes() throws DatosInvalidosException {
+        try {
+            return clienteDAO.obtenerTodosLosClientes();
+        } catch (SQLException e) {
+            throw new DatosInvalidosException("Error al obtener el listado de clientes: " + e.getMessage());
+        }
+    }
+
     public Habitacion buscarHabitacion(String numero) throws HabitacionNoDisponibleException {
         try {
             Habitacion habitacion = habitacionDAO.obtenerHabitacion(numero, idHotel);
